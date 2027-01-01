@@ -16,10 +16,10 @@ Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, 
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-pandas.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/pandas/scripts/check-pandas.mjs --json || node "$HOME/.agents/skills/pandas/scripts/check-pandas.mjs" --json || node "%USERPROFILE%/.agents/skills/pandas/scripts/check-pandas.mjs" --json || node .claude/skills/pandas/scripts/check-pandas.mjs --json || node .cursor/skills/pandas/scripts/check-pandas.mjs --json
+node .agents/skills/pandas/scripts/check-pandas.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/pandas/scripts/check-pandas.mjs`, `.claude/skills/pandas/scripts/check-pandas.mjs`, `.cursor/skills/pandas/scripts/check-pandas.mjs` and global `-g` installs at `~/.agents/skills/pandas/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/pandas/scripts/check-pandas.mjs --json` or `node .cursor/skills/pandas/scripts/check-pandas.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-pandas.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

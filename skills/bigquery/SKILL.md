@@ -16,10 +16,10 @@ Production Google BigQuery warehouse engineering covering `require_partition_fil
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-bigquery.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/bigquery/scripts/check-bigquery.mjs --json || node "$HOME/.agents/skills/bigquery/scripts/check-bigquery.mjs" --json || node "%USERPROFILE%/.agents/skills/bigquery/scripts/check-bigquery.mjs" --json || node .claude/skills/bigquery/scripts/check-bigquery.mjs --json || node .cursor/skills/bigquery/scripts/check-bigquery.mjs --json
+node .agents/skills/bigquery/scripts/check-bigquery.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/bigquery/scripts/check-bigquery.mjs`, `.claude/skills/bigquery/scripts/check-bigquery.mjs`, `.cursor/skills/bigquery/scripts/check-bigquery.mjs` and global `-g` installs at `~/.agents/skills/bigquery/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/bigquery/scripts/check-bigquery.mjs --json` or `node .cursor/skills/bigquery/scripts/check-bigquery.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-bigquery.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

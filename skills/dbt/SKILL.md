@@ -16,10 +16,10 @@ Production dbt analytics engineering covering staging/intermediate/mart DAG laye
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-dbt.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/dbt/scripts/check-dbt.mjs --json || node "$HOME/.agents/skills/dbt/scripts/check-dbt.mjs" --json || node "%USERPROFILE%/.agents/skills/dbt/scripts/check-dbt.mjs" --json || node .claude/skills/dbt/scripts/check-dbt.mjs --json || node .cursor/skills/dbt/scripts/check-dbt.mjs --json
+node .agents/skills/dbt/scripts/check-dbt.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/dbt/scripts/check-dbt.mjs`, `.claude/skills/dbt/scripts/check-dbt.mjs`, `.cursor/skills/dbt/scripts/check-dbt.mjs` and global `-g` installs at `~/.agents/skills/dbt/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/dbt/scripts/check-dbt.mjs --json` or `node .cursor/skills/dbt/scripts/check-dbt.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-dbt.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
