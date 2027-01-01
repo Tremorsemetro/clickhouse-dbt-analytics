@@ -11,6 +11,16 @@ metadata:
 
 Production ClickHouse columnar OLAP engineering covering low-to-high cardinality `ORDER BY` primary keys, compression codecs, `LowCardinality` dictionary encoding, TTL lifecycle, and incremental materialized views.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-clickhouse.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json || node "$HOME/.agents/skills/clickhouse/scripts/check-clickhouse.mjs" --json || node "%USERPROFILE%/.agents/skills/clickhouse/scripts/check-clickhouse.mjs" --json || node .claude/skills/clickhouse/scripts/check-clickhouse.mjs --json || node .cursor/skills/clickhouse/scripts/check-clickhouse.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/clickhouse/scripts/check-clickhouse.mjs`, `.claude/skills/clickhouse/scripts/check-clickhouse.mjs`, `.cursor/skills/clickhouse/scripts/check-clickhouse.mjs` and global `-g` installs at `~/.agents/skills/clickhouse/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Avoiding part-explosion (`Too many parts`) through batched async inserts and coarse monthly partitioning
 - Deduplicating mutable entity rows safely with `ReplacingMergeTree(version_col)` and bounded `FINAL` usage
 - Profiling read granules, marks, and memory consumption via `system.query_log` and `EXPLAIN indexes = 1`
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-clickhouse.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json || node .claude/skills/clickhouse/scripts/check-clickhouse.mjs --json || node .cursor/skills/clickhouse/scripts/check-clickhouse.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/clickhouse/scripts/check-clickhouse.mjs`, `.claude/skills/clickhouse/scripts/check-clickhouse.mjs`, or `.cursor/skills/clickhouse/scripts/check-clickhouse.mjs`.)*
 
 ## Architecture & Implementation Rules
 

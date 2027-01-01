@@ -11,6 +11,16 @@ metadata:
 
 Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, explicit PyArrow/nullable dtypes, pure vectorized transforms, categorical bounds, and Parquet I/O.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-pandas.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/pandas/scripts/check-pandas.mjs --json || node "$HOME/.agents/skills/pandas/scripts/check-pandas.mjs" --json || node "%USERPROFILE%/.agents/skills/pandas/scripts/check-pandas.mjs" --json || node .claude/skills/pandas/scripts/check-pandas.mjs --json || node .cursor/skills/pandas/scripts/check-pandas.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/pandas/scripts/check-pandas.mjs`, `.claude/skills/pandas/scripts/check-pandas.mjs`, `.cursor/skills/pandas/scripts/check-pandas.mjs` and global `-g` installs at `~/.agents/skills/pandas/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating `SettingWithCopyWarning` / chained-assignment mutations via Copy-on-Write and functional `.assign()` chaining
 - Enforcing explicit PyArrow/nullable dtypes (`string[pyarrow]`, `Int64`, UTC timestamps) and schema contracts at CSV/Parquet ingress
 - Optimizing high-cardinality joins, `groupby(..., observed=True)`, and zero-copy Arrow/Polars handoff
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-pandas.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/pandas/scripts/check-pandas.mjs --json || node .claude/skills/pandas/scripts/check-pandas.mjs --json || node .cursor/skills/pandas/scripts/check-pandas.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/pandas/scripts/check-pandas.mjs`, `.claude/skills/pandas/scripts/check-pandas.mjs`, or `.cursor/skills/pandas/scripts/check-pandas.mjs`.)*
 
 ## Architecture & Implementation Rules
 

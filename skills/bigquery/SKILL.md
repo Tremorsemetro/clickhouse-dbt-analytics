@@ -11,6 +11,16 @@ metadata:
 
 Production Google BigQuery warehouse engineering covering `require_partition_filter`, multi-column clustering, nested `ARRAY<STRUCT<...>>` modeling, cost-bounded `MERGE` upserts, and slot/bytes governance.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-bigquery.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/bigquery/scripts/check-bigquery.mjs --json || node "$HOME/.agents/skills/bigquery/scripts/check-bigquery.mjs" --json || node "%USERPROFILE%/.agents/skills/bigquery/scripts/check-bigquery.mjs" --json || node .claude/skills/bigquery/scripts/check-bigquery.mjs --json || node .cursor/skills/bigquery/scripts/check-bigquery.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/bigquery/scripts/check-bigquery.mjs`, `.claude/skills/bigquery/scripts/check-bigquery.mjs`, `.cursor/skills/bigquery/scripts/check-bigquery.mjs` and global `-g` installs at `~/.agents/skills/bigquery/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Modeling one-to-many line items using nested `ARRAY<STRUCT<...>>` fields to avoid shuffle-heavy joins
 - Tuning BigQuery slot contention, skew in `GROUP BY`/`JOIN`, and `APPROX_QUANTILES` aggregations
 - Auditing query cost and slot-ms hot spots from `INFORMATION_SCHEMA.JOBS_BY_PROJECT`
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-bigquery.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/bigquery/scripts/check-bigquery.mjs --json || node .claude/skills/bigquery/scripts/check-bigquery.mjs --json || node .cursor/skills/bigquery/scripts/check-bigquery.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/bigquery/scripts/check-bigquery.mjs`, `.claude/skills/bigquery/scripts/check-bigquery.mjs`, or `.cursor/skills/bigquery/scripts/check-bigquery.mjs`.)*
 
 ## Architecture & Implementation Rules
 

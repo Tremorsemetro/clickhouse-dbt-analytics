@@ -11,6 +11,16 @@ metadata:
 
 Production dbt analytics engineering covering staging/intermediate/mart DAG layering, idempotent `incremental_strategy='merge'` lookback watermarks, enforced model contracts, and Slim CI testing.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-dbt.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/dbt/scripts/check-dbt.mjs --json || node "$HOME/.agents/skills/dbt/scripts/check-dbt.mjs" --json || node "%USERPROFILE%/.agents/skills/dbt/scripts/check-dbt.mjs" --json || node .claude/skills/dbt/scripts/check-dbt.mjs --json || node .cursor/skills/dbt/scripts/check-dbt.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/dbt/scripts/check-dbt.mjs`, `.claude/skills/dbt/scripts/check-dbt.mjs`, `.cursor/skills/dbt/scripts/check-dbt.mjs` and global `-g` installs at `~/.agents/skills/dbt/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Preventing fan-out join bugs with `unique`, `not_null`, `relationships`, and `dbt_utils` unit/data tests
 - Running Slim CI builds (`dbt build --select state:modified+ --defer --state ./prod-manifest`) for fast PR validation
 - Eliminating hardcoded physical table names by referencing all upstream models strictly via `{{ source(...) }}` and `{{ ref(...) }}`
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-dbt.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/dbt/scripts/check-dbt.mjs --json || node .claude/skills/dbt/scripts/check-dbt.mjs --json || node .cursor/skills/dbt/scripts/check-dbt.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/dbt/scripts/check-dbt.mjs`, `.claude/skills/dbt/scripts/check-dbt.mjs`, or `.cursor/skills/dbt/scripts/check-dbt.mjs`.)*
 
 ## Architecture & Implementation Rules
 
