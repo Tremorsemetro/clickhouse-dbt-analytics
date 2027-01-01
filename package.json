@@ -1,0 +1,13 @@
+{
+  "name": "@tremorsemetro/clickhouse-dbt-analytics",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (clickhouse, bigquery, dbt, sql, pandas).",
+  "scripts": {
+    "postinstall": "node skills/clickhouse/scripts/check-clickhouse.mjs --json",
+    "prepare": "node skills/clickhouse/scripts/check-clickhouse.mjs --json",
+    "check": "node skills/clickhouse/scripts/check-clickhouse.mjs --json",
+    "test": "node skills/clickhouse/scripts/check-clickhouse.mjs --json"
+  }
+}
