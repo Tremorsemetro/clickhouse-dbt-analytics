@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Tremorsemetro/clickhouse-dbt-analytics (edition b400b42028ae)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "bigquery";
 const SKILL_TITLE = "BigQuery";

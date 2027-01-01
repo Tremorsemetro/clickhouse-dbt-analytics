@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Tremorsemetro/clickhouse-dbt-analytics (edition 0822ba7ec0d6)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "clickhouse";
 const SKILL_TITLE = "ClickHouse";

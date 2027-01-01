@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Tremorsemetro/clickhouse-dbt-analytics (edition 710b2c3c2dd5)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "pandas";
 const SKILL_TITLE = "Pandas";
