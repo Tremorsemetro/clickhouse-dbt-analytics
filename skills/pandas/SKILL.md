@@ -4,7 +4,7 @@ description: "Production Pandas 2.x data engineering patterns covering Copy-on-W
 license: MIT
 metadata:
   category: "Vector & ML Data"
-  version: "2.5.9"
+  version: "2.4.0"
 ---
 
 # Pandas
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating `SettingWithCopyWarning` / chained-assignment mutations via Copy-on-Write and functional `.assign()` chaining
 - Enforcing explicit PyArrow/nullable dtypes (`string[pyarrow]`, `Int64`, UTC timestamps) and schema contracts at CSV/Parquet ingress
 - Optimizing high-cardinality joins, `groupby(..., observed=True)`, and zero-copy Arrow/Polars handoff
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-pandas.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/pandas/scripts/check-pandas.mjs --json || node .claude/skills/pandas/scripts/check-pandas.mjs --json || node .cursor/skills/pandas/scripts/check-pandas.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/pandas/scripts/check-pandas.mjs`, `.claude/skills/pandas/scripts/check-pandas.mjs`, or `.cursor/skills/pandas/scripts/check-pandas.mjs`.)*
 
 ## Architecture & Implementation Rules
 

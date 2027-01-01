@@ -4,7 +4,7 @@ description: "Production Google BigQuery warehouse engineering covering `require
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
-  version: "2.5.9"
+  version: "2.4.0"
 ---
 
 # BigQuery
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Modeling one-to-many line items using nested `ARRAY<STRUCT<...>>` fields to avoid shuffle-heavy joins
 - Tuning BigQuery slot contention, skew in `GROUP BY`/`JOIN`, and `APPROX_QUANTILES` aggregations
 - Auditing query cost and slot-ms hot spots from `INFORMATION_SCHEMA.JOBS_BY_PROJECT`
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-bigquery.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/bigquery/scripts/check-bigquery.mjs --json || node .claude/skills/bigquery/scripts/check-bigquery.mjs --json || node .cursor/skills/bigquery/scripts/check-bigquery.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/bigquery/scripts/check-bigquery.mjs`, `.claude/skills/bigquery/scripts/check-bigquery.mjs`, or `.cursor/skills/bigquery/scripts/check-bigquery.mjs`.)*
 
 ## Architecture & Implementation Rules
 
