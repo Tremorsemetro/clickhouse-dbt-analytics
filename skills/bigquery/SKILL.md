@@ -1,6 +1,6 @@
 ---
 name: bigquery
-description: "Production Google BigQuery warehouse engineering covering `require_partition_filter`, multi-column clustering, nested `ARRAY<STRUCT<...>>` modeling, cost-bounded `MERGE` upserts, and slot/bytes governance (run `node .agents/skills/bigquery/scripts/check-bigquery.mjs --json` first to inspect workspace baseline)"
+description: "Production Google BigQuery warehouse engineering covering `require_partition_filter`, multi-column clustering, nested `ARRAY<STRUCT<...>>` modeling, cost-bounded `MERGE` upserts, and slot/bytes governance."
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
@@ -11,15 +11,19 @@ metadata:
 
 Production Google BigQuery warehouse engineering covering `require_partition_filter`, multi-column clustering, nested `ARRAY<STRUCT<...>>` modeling, cost-bounded `MERGE` upserts, and slot/bytes governance.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-bigquery.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Tremorsemetro/clickhouse-dbt-analytics@bigquery -y && node .agents/skills/bigquery/scripts/check-bigquery.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/bigquery/scripts/check-bigquery.mjs`, `.cursor/skills/bigquery/scripts/check-bigquery.mjs`, or `.claude/skills/bigquery/scripts/check-bigquery.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/bigquery/scripts/check-bigquery.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/bigquery/scripts/check-bigquery.mjs --json` or `node .cursor/skills/bigquery/scripts/check-bigquery.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-bigquery.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

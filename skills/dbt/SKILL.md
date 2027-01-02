@@ -1,6 +1,6 @@
 ---
 name: dbt
-description: "Production dbt analytics engineering covering staging/intermediate/mart DAG layering, idempotent `incremental_strategy='merge'` lookback watermarks, enforced model contracts, and Slim CI testing (run `node .agents/skills/dbt/scripts/check-dbt.mjs --json` first to inspect workspace baseline)"
+description: "Production dbt analytics engineering covering staging/intermediate/mart DAG layering, idempotent `incremental_strategy='merge'` lookback watermarks, enforced model contracts, and Slim CI testing."
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
@@ -11,15 +11,19 @@ metadata:
 
 Production dbt analytics engineering covering staging/intermediate/mart DAG layering, idempotent `incremental_strategy='merge'` lookback watermarks, enforced model contracts, and Slim CI testing.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-dbt.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Tremorsemetro/clickhouse-dbt-analytics@dbt -y && node .agents/skills/dbt/scripts/check-dbt.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/dbt/scripts/check-dbt.mjs`, `.cursor/skills/dbt/scripts/check-dbt.mjs`, or `.claude/skills/dbt/scripts/check-dbt.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/dbt/scripts/check-dbt.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/dbt/scripts/check-dbt.mjs --json` or `node .cursor/skills/dbt/scripts/check-dbt.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-dbt.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

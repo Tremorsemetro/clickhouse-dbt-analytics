@@ -1,6 +1,6 @@
 ---
 name: clickhouse
-description: "Production ClickHouse columnar OLAP engineering covering low-to-high cardinality `ORDER BY` primary keys, compression codecs, `LowCardinality` dictionary encoding, TTL lifecycle, and incremental materialized views (run `node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json` first to inspect workspace baseline)"
+description: "Production ClickHouse columnar OLAP engineering covering low-to-high cardinality `ORDER BY` primary keys, compression codecs, `LowCardinality` dictionary encoding, TTL lifecycle, and incremental materialized views."
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
@@ -11,15 +11,19 @@ metadata:
 
 Production ClickHouse columnar OLAP engineering covering low-to-high cardinality `ORDER BY` primary keys, compression codecs, `LowCardinality` dictionary encoding, TTL lifecycle, and incremental materialized views.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-clickhouse.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Tremorsemetro/clickhouse-dbt-analytics@clickhouse -y && node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/clickhouse/scripts/check-clickhouse.mjs`, `.cursor/skills/clickhouse/scripts/check-clickhouse.mjs`, or `.claude/skills/clickhouse/scripts/check-clickhouse.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/clickhouse/scripts/check-clickhouse.mjs --json` or `node .cursor/skills/clickhouse/scripts/check-clickhouse.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-clickhouse.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
