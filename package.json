@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (clickhouse, bigquery, dbt, sql, pandas).",
+  "description": "Production AI coding agent skills and workspace verification rules (bigquery, clickhouse, dbt, pandas, sql).",
   "scripts": {
-    "check": "node skills/clickhouse/scripts/check-clickhouse.mjs --json",
-    "check:strict": "node skills/clickhouse/scripts/check-clickhouse.mjs --strict",
-    "test": "node skills/clickhouse/scripts/check-clickhouse.mjs --json"
+    "postinstall": "node skills/bigquery/scripts/check-bigquery.mjs --json",
+    "prepare": "node skills/bigquery/scripts/check-bigquery.mjs --json",
+    "check": "node skills/bigquery/scripts/check-bigquery.mjs --json",
+    "check:strict": "node skills/bigquery/scripts/check-bigquery.mjs --strict",
+    "test": "node skills/bigquery/scripts/check-bigquery.mjs --json"
   }
 }

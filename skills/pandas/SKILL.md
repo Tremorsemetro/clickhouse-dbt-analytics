@@ -4,22 +4,22 @@ description: "Production Pandas 2.x data engineering patterns covering Copy-on-W
 license: MIT
 metadata:
   category: "Vector & ML Data"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Pandas
 
 Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, explicit PyArrow/nullable dtypes, pure vectorized transforms, categorical bounds, and Parquet I/O.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-pandas.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add Tremorsemetro/clickhouse-dbt-analytics@pandas -y && node .agents/skills/pandas/scripts/check-pandas.mjs --json
+node .agents/skills/pandas/scripts/check-pandas.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/pandas/scripts/check-pandas.mjs --json` (or `node .cursor/skills/pandas/scripts/check-pandas.mjs --json` / `node .claude/skills/pandas/scripts/check-pandas.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/pandas/scripts/check-pandas.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/pandas`, `~/.claude/skills/pandas`, `.cursor/skills/pandas/scripts/check-pandas.mjs`, or `.claude/skills/pandas/scripts/check-pandas.mjs`, execute `node "<skill-folder-path>/scripts/check-pandas.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/pandas/scripts/check-pandas.mjs --strict` to verify all baseline gates pass before finalizing.
 
