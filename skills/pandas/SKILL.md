@@ -1,6 +1,6 @@
 ---
 name: pandas
-description: "Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, explicit PyArrow/nullable dtypes, pure vectorized transforms, categorical bounds, and Parquet I/O."
+description: "Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, explicit PyArrow/nullable dtypes, pure vectorized transforms, categorical bounds, and Parquet I/O (run `node .agents/skills/pandas/scripts/check-pandas.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Vector & ML Data"

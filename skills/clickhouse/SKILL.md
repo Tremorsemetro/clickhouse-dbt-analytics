@@ -1,6 +1,6 @@
 ---
 name: clickhouse
-description: "Production ClickHouse columnar OLAP engineering covering low-to-high cardinality `ORDER BY` primary keys, compression codecs, `LowCardinality` dictionary encoding, TTL lifecycle, and incremental materialized views."
+description: "Production ClickHouse columnar OLAP engineering covering low-to-high cardinality `ORDER BY` primary keys, compression codecs, `LowCardinality` dictionary encoding, TTL lifecycle, and incremental materialized views (run `node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"

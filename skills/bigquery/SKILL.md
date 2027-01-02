@@ -1,6 +1,6 @@
 ---
 name: bigquery
-description: "Production Google BigQuery warehouse engineering covering `require_partition_filter`, multi-column clustering, nested `ARRAY<STRUCT<...>>` modeling, cost-bounded `MERGE` upserts, and slot/bytes governance."
+description: "Production Google BigQuery warehouse engineering covering `require_partition_filter`, multi-column clustering, nested `ARRAY<STRUCT<...>>` modeling, cost-bounded `MERGE` upserts, and slot/bytes governance (run `node .agents/skills/bigquery/scripts/check-bigquery.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"

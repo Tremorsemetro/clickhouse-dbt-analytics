@@ -1,6 +1,6 @@
 ---
 name: dbt
-description: "Production dbt analytics engineering covering staging/intermediate/mart DAG layering, idempotent `incremental_strategy='merge'` lookback watermarks, enforced model contracts, and Slim CI testing."
+description: "Production dbt analytics engineering covering staging/intermediate/mart DAG layering, idempotent `incremental_strategy='merge'` lookback watermarks, enforced model contracts, and Slim CI testing (run `node .agents/skills/dbt/scripts/check-dbt.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
