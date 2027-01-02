@@ -4,7 +4,7 @@ description: "Production Google BigQuery warehouse engineering covering `require
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # BigQuery

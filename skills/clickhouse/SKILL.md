@@ -4,7 +4,7 @@ description: "Production ClickHouse columnar OLAP engineering covering low-to-hi
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # ClickHouse

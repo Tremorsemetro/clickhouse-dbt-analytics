@@ -4,7 +4,7 @@ description: "Production Pandas 2.x data engineering patterns covering Copy-on-W
 license: MIT
 metadata:
   category: "Vector & ML Data"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Pandas
