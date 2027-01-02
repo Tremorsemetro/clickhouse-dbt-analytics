@@ -113,27 +113,27 @@ def compute_monthly_plan_revenue(raw_events: pd.DataFrame) -> pd.DataFrame:
 
 ## Pandas Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Pandas modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and Pandas architectural gates (`copyOnWriteAndSchemaValidation`, `pyarrowDtypesAndUtcTimestamps`, `observedGroupbyAndDeterministicSort`, `noInplaceMutationOrIterrowsHygiene`) before modifying files:
+When implementing, refactoring, or auditing Pandas modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and Pandas architectural gates (`copyOnWriteAndSchemaValidation`, `pyarrowDtypesAndUtcTimestamps`, `observedGroupbyAndDeterministicSort`, `noInplaceMutationOrIterrowsHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/pandas/scripts/check-pandas.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/pandas` or `.claude/skills/pandas`, run the corresponding `scripts/check-pandas.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/pandas`, `.claude/skills/pandas`, `.windsurf/skills/pandas`, or `skills/pandas`, replace `.agents/skills/pandas` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`pandasPyarrowConfigReady`, `targetFilesFound`, `copyOnWriteAndSchemaValidation`, `pyarrowDtypesAndUtcTimestamps`, `observedGroupbyAndDeterministicSort`, `noInplaceMutationOrIterrowsHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`pandasPyarrowConfigReady`, `targetFilesFound`, `copyOnWriteAndSchemaValidation`, `pyarrowDtypesAndUtcTimestamps`, `observedGroupbyAndDeterministicSort`, `noInplaceMutationOrIterrowsHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `pandasPyarrowConfigReady`, `targetFilesFound`, `copyOnWriteAndSchemaValidation`, `pyarrowDtypesAndUtcTimestamps`, `observedGroupbyAndDeterministicSort`, or `noInplaceMutationOrIterrowsHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Pandas manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect DataFrame ingestion dtypes, `merge(..., validate=...)` cardinality assumptions, and Copy-on-Write settings before editing. Run `node .agents/skills/pandas/scripts/check-pandas.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/pandas/scripts/check-pandas.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect DataFrame ingestion dtypes, `merge(..., validate=...)` cardinality assumptions, and Copy-on-Write settings before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/pandas/scripts/check-pandas.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/pandas/scripts/check-pandas.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

@@ -124,27 +124,27 @@ from final
 
 ## dbt Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing dbt modules, use the bundled read-only workspace inspector to inspect `dbt_project.yml`, `packages.yml`, `models/marts/finance/fct_subscription_invoices.sql`, target `*.sql` files, and dbt architectural gates (`incrementalMergeAndEnforcedContractConfig`, `refMacroAndIsIncrementalLookbackWindow`, `deterministicSha256SurrogateKey`, `noHardcodedDatabaseSchemaTableInDbtModelHygiene`) before modifying files:
+When implementing, refactoring, or auditing dbt modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `dbt_project.yml`, `packages.yml`, `models/marts/finance/fct_subscription_invoices.sql`, target `*.sql` files, and dbt architectural gates (`incrementalMergeAndEnforcedContractConfig`, `refMacroAndIsIncrementalLookbackWindow`, `deterministicSha256SurrogateKey`, `noHardcodedDatabaseSchemaTableInDbtModelHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/dbt/scripts/check-dbt.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/dbt` or `.claude/skills/dbt`, run the corresponding `scripts/check-dbt.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/dbt`, `.claude/skills/dbt`, `.windsurf/skills/dbt`, or `skills/dbt`, replace `.agents/skills/dbt` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`dbtProjectAndModelReady`, `targetFilesFound`, `incrementalMergeAndEnforcedContractConfig`, `refMacroAndIsIncrementalLookbackWindow`, `deterministicSha256SurrogateKey`, `noHardcodedDatabaseSchemaTableInDbtModelHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`dbtProjectAndModelReady`, `targetFilesFound`, `incrementalMergeAndEnforcedContractConfig`, `refMacroAndIsIncrementalLookbackWindow`, `deterministicSha256SurrogateKey`, `noHardcodedDatabaseSchemaTableInDbtModelHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `dbtProjectAndModelReady`, `targetFilesFound`, `incrementalMergeAndEnforcedContractConfig`, `refMacroAndIsIncrementalLookbackWindow`, `deterministicSha256SurrogateKey`, or `noHardcodedDatabaseSchemaTableInDbtModelHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved dbt manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `dbt_project.yml`, upstream `sources.yml`/`schema.yml` contracts, and the model lineage graph (`dbt ls --select +<model>+`) before authoring transformations. Run `node .agents/skills/dbt/scripts/check-dbt.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/dbt/scripts/check-dbt.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `dbt_project.yml`, upstream `sources.yml`/`schema.yml` contracts, and the model lineage graph (`dbt ls --select +<model>+`) before authoring transformations.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/dbt/scripts/check-dbt.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/dbt/scripts/check-dbt.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
