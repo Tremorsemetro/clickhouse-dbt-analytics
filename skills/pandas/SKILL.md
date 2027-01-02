@@ -1,6 +1,6 @@
 ---
 name: pandas
-description: "Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, explicit PyArrow/nullable dtypes, pure vectorized transforms, categorical bounds, and Parquet I/O."
+description: "Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, explicit PyArrow/nullable dtypes, pure vectorized transforms, categorical bounds, and Parquet I/O. Includes bundled read-only workspace baseline inspector (`node .agents/skills/pandas/scripts/check-pandas.mjs --json`)."
 license: MIT
 metadata:
   category: "Vector & ML Data"
@@ -11,7 +11,7 @@ metadata:
 
 Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, explicit PyArrow/nullable dtypes, pure vectorized transforms, categorical bounds, and Parquet I/O.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Tremorsemetro/clickhouse-dbt-analytics@pandas -y && node .agents/skills/pandas/scripts/check-pandas.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/pandas/scripts/check-pandas.mjs`, `.cursor/skills/pandas/scripts/check-pandas.mjs`, or `.claude/skills/pandas/scripts/check-pandas.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/pandas/scripts/check-pandas.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/pandas/scripts/check-pandas.mjs --json` (or `node .cursor/skills/pandas/scripts/check-pandas.mjs --json` / `node .claude/skills/pandas/scripts/check-pandas.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/pandas/scripts/check-pandas.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

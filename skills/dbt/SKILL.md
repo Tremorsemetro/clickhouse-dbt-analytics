@@ -1,6 +1,6 @@
 ---
 name: dbt
-description: "Production dbt analytics engineering covering staging/intermediate/mart DAG layering, idempotent `incremental_strategy='merge'` lookback watermarks, enforced model contracts, and Slim CI testing."
+description: "Production dbt analytics engineering covering staging/intermediate/mart DAG layering, idempotent `incremental_strategy='merge'` lookback watermarks, enforced model contracts, and Slim CI testing. Includes bundled read-only workspace baseline inspector (`node .agents/skills/dbt/scripts/check-dbt.mjs --json`)."
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
@@ -11,7 +11,7 @@ metadata:
 
 Production dbt analytics engineering covering staging/intermediate/mart DAG layering, idempotent `incremental_strategy='merge'` lookback watermarks, enforced model contracts, and Slim CI testing.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Tremorsemetro/clickhouse-dbt-analytics@dbt -y && node .agents/skills/dbt/scripts/check-dbt.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/dbt/scripts/check-dbt.mjs`, `.cursor/skills/dbt/scripts/check-dbt.mjs`, or `.claude/skills/dbt/scripts/check-dbt.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/dbt/scripts/check-dbt.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/dbt/scripts/check-dbt.mjs --json` (or `node .cursor/skills/dbt/scripts/check-dbt.mjs --json` / `node .claude/skills/dbt/scripts/check-dbt.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/dbt/scripts/check-dbt.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

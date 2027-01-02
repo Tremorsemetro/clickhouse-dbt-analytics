@@ -1,6 +1,6 @@
 ---
 name: clickhouse
-description: "Production ClickHouse columnar OLAP engineering covering low-to-high cardinality `ORDER BY` primary keys, compression codecs, `LowCardinality` dictionary encoding, TTL lifecycle, and incremental materialized views."
+description: "Production ClickHouse columnar OLAP engineering covering low-to-high cardinality `ORDER BY` primary keys, compression codecs, `LowCardinality` dictionary encoding, TTL lifecycle, and incremental materialized views. Includes bundled read-only workspace baseline inspector (`node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json`)."
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
@@ -11,7 +11,7 @@ metadata:
 
 Production ClickHouse columnar OLAP engineering covering low-to-high cardinality `ORDER BY` primary keys, compression codecs, `LowCardinality` dictionary encoding, TTL lifecycle, and incremental materialized views.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Tremorsemetro/clickhouse-dbt-analytics@clickhouse -y && node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/clickhouse/scripts/check-clickhouse.mjs`, `.cursor/skills/clickhouse/scripts/check-clickhouse.mjs`, or `.claude/skills/clickhouse/scripts/check-clickhouse.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --json` (or `node .cursor/skills/clickhouse/scripts/check-clickhouse.mjs --json` / `node .claude/skills/clickhouse/scripts/check-clickhouse.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/clickhouse/scripts/check-clickhouse.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

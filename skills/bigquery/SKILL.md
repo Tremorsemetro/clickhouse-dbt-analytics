@@ -1,6 +1,6 @@
 ---
 name: bigquery
-description: "Production Google BigQuery warehouse engineering covering `require_partition_filter`, multi-column clustering, nested `ARRAY<STRUCT<...>>` modeling, cost-bounded `MERGE` upserts, and slot/bytes governance."
+description: "Production Google BigQuery warehouse engineering covering `require_partition_filter`, multi-column clustering, nested `ARRAY<STRUCT<...>>` modeling, cost-bounded `MERGE` upserts, and slot/bytes governance. Includes bundled read-only workspace baseline inspector (`node .agents/skills/bigquery/scripts/check-bigquery.mjs --json`)."
 license: MIT
 metadata:
   category: "Analytics And OLAP Warehouses"
@@ -11,7 +11,7 @@ metadata:
 
 Production Google BigQuery warehouse engineering covering `require_partition_filter`, multi-column clustering, nested `ARRAY<STRUCT<...>>` modeling, cost-bounded `MERGE` upserts, and slot/bytes governance.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Tremorsemetro/clickhouse-dbt-analytics@bigquery -y && node .agents/skills/bigquery/scripts/check-bigquery.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/bigquery/scripts/check-bigquery.mjs`, `.cursor/skills/bigquery/scripts/check-bigquery.mjs`, or `.claude/skills/bigquery/scripts/check-bigquery.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/bigquery/scripts/check-bigquery.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/bigquery/scripts/check-bigquery.mjs --json` (or `node .cursor/skills/bigquery/scripts/check-bigquery.mjs --json` / `node .claude/skills/bigquery/scripts/check-bigquery.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/bigquery/scripts/check-bigquery.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
